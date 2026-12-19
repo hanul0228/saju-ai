@@ -684,9 +684,9 @@
       '<div class="section">' +
       '<div class="card locked">' +
       '<p class="locked-lead">‘<em>' + kw.kw + '</em>’가 풀리는 달은?</p>' +
-      '<p class="locked-sub">무료 맛보기에서는 키워드까지만. 돈이 풀리는 달·새는 달은 풀 리포트에서 12개월로 이어집니다.</p>' +
+      '<p class="locked-sub">무료 맛보기에서는 키워드까지만. 아래 목차 4개는 9,900원부터 크몽 리포트에서 열립니다.</p>' +
       '<div class="locked-list">' + locked + "</div>" +
-      '<div class="locked-cta"><span class="lf-badge">鎖</span><div>잠긴 목차 미리보기<br><b>' + name + '의 12개월</b>이 여기에 있습니다</div></div>' +
+      '<a class="locked-cta" id="lockedCta" href="' + ctaHref() + '" target="_blank" rel="noopener"><span class="lf-badge">鎖</span><div>잠긴 목차 4개 열기<br><b>' + name + '의 12개월</b>이 여기에 있습니다</div><span class="lk-arrow">→</span></a>' +
       "</div></div>"
     );
 
@@ -713,6 +713,8 @@
 
     $("#againBtn").addEventListener("click", () => { setStep(1); show("form"); });
     $("#shareBtn").addEventListener("click", () => copyResult(res));
+    const lockedCta = $("#lockedCta");
+    if (lockedCta) lockedCta.addEventListener("click", () => trackCta(lockedCta));
 
     // 디버그( ?debug=1 )
     const dbg = $("#debug");
@@ -763,17 +765,22 @@
     // 서버가 없는 정적 페이지: 콘솔에만 남기고 브라우저 저장소에는 쓰지 않는다.
     console.log("[saju]", name, data || {});
   }
-  $("#ctaLink").addEventListener("click", () => {
+  // 잠긴 목차 박스도 하단 CTA와 같은 크몽 링크를 쓴다.
+  function ctaHref() {
+    const link = $("#ctaLink");
+    return link ? link.getAttribute("href") : "";
+  }
+  function trackCta(el) {
     const n = getClicks() + 1;
     try { localStorage.setItem(CLICK_KEY, String(n)); } catch (e) {}
-    logEvent("cta_click", {
-      n,
-      href: $("#ctaLink").getAttribute("href"),
-      ref: new URL($("#ctaLink").getAttribute("href")).searchParams.get("utm_campaign")
-    });
+    const href = el.getAttribute("href") || "";
+    let ref = "";
+    try { ref = new URL(href, location.href).searchParams.get("utm_campaign") || ""; } catch (e) {}
+    logEvent("cta_click", { n, href, ref, from: el.id });
     const dbg = $("#debug");
     if (dbg.classList.contains("show")) dbg.textContent += "\n(클릭 " + n + "회 기록)";
-  });
+  }
+  $("#ctaLink").addEventListener("click", () => trackCta($("#ctaLink")));
 
   /* ── 검증용 노출 ──────────────────────────── */
   window.__saju = {
