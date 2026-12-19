@@ -542,7 +542,7 @@
         });
         renderResult(res);
         show("result");
-        logEvent("result_view", { y, m, d, hour: state.hour });
+        logEvent("result_view");
       } catch (err) {
         console.error(err);
         show("form");
@@ -677,7 +677,7 @@
     LOCKED_ITEMS.forEach((it, i) => {
       locked +=
         '<div class="locked-item lv-' + i + '"><span class="lv">' + String(i + 1).padStart(2, "0") + "</span>" +
-        '<span class="lt">' + it[0] + ' <span style="color:rgba(244,239,228,0.45)">— ' + it[1] + "</span></span>" +
+        '<span class="lt">' + it[0] + ' <span class="lt-sub">— ' + it[1] + "</span></span>" +
         '<span class="lk">鎖</span></div>';
     });
     parts.push(
@@ -723,7 +723,7 @@
         "년 " + p(sj.y) + " / 월 " + p(sj.mo) + " / 일 " + p(sj.d) + " / 시 " + p(sj.h) +
         "\n오행 " + st.cnt.join(",") + " · " + (st.strong ? "신강" : "신약") + " " + Math.round(st.ratio * 100) + "%" +
         "\n2027 십신 " + tg2027 + " · 조심달 " + (caution ? caution.month + "월" : "-") +
-        "\nCTA 클릭 " + getClicks() + "회 (localStorage)";
+        "\nCTA 클릭 " + getClicks() + "회 (클릭 수만 localStorage · 생년월일시 저장 없음)";
     }
   }
 
@@ -753,19 +753,14 @@
   }
 
   /* ── 클릭 카운트 ──────────────────────────── */
+  // localStorage 에는 CTA 클릭 횟수(익명 숫자)만 남긴다.
+  // 생년월일시·시간·이름 등 입력값은 어디에도 저장하지 않는다(로그는 콘솔에만 출력).
   const CLICK_KEY = "saju27_cta_clicks";
-  const LOG_KEY = "saju27_log";
   function getClicks() {
     try { return +(localStorage.getItem(CLICK_KEY) || 0); } catch (e) { return 0; }
   }
   function logEvent(name, data) {
-    // 서버가 없는 정적 초안: 콘솔 + localStorage 에 남긴다.
-    const row = { t: new Date().toISOString(), event: name, data: data || {} };
-    try {
-      const arr = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
-      arr.push(row);
-      localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(-200)));
-    } catch (e) {}
+    // 서버가 없는 정적 페이지: 콘솔에만 남기고 브라우저 저장소에는 쓰지 않는다.
     console.log("[saju]", name, data || {});
   }
   $("#ctaLink").addEventListener("click", () => {

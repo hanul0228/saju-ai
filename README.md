@@ -56,7 +56,7 @@ saju-web/
 - 링크 자리: `app.js`가 아니라 `index.html`의 `#ctaLink`
   `https://kmong.com/?utm_source=saju_web&utm_medium=cta&utm_campaign=2027_free_saju&utm_content=result_bottom`
   → 상품 등록 후 `https://kmong.com/gigs/...`로 바꾸고 UTM은 유지
-- 클릭 카운트: `localStorage['saju27_cta_clicks']`에 누적, 이벤트 로그는 `localStorage['saju27_log']`(최근 200건) + `console.log`
+- 클릭 카운트: `localStorage['saju27_cta_clicks']`에 클릭 횟수만 누적. 이벤트 로그(`logEvent`)는 `console.log` 출력만 하고 브라우저 저장소에는 쓰지 않음 — 생년월일시·시간·이름은 어디에도 저장되지 않습니다(홈 문구와 일치).
   - 확인: 결과 화면 URL에 `?debug=1`을 붙이면 하단 디버그 패널에 클릭 수·계산값이 보입니다
 - 실제 서버 분석이 없어 로그는 브라우저 로컬에만 남습니다. 방문자 단위 집계가 필요해지면 GA4/Plausible 같은 스크립트 한 줄로 교체하는 편이 낫습니다.
 - `index.html` 하단 `.draft-note` 문구(초안 안내)는 상품 오픈 시 삭제
