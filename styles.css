@@ -848,7 +848,6 @@ body {
   line-height: 1.72;
 }
 .disclaim b { color: rgba(244, 239, 228, 0.68); font-weight: 600; }
-.draft-note { margin-top: 10px; font-size: 10.5px; color: rgba(244, 239, 228, 0.3); line-height: 1.6; }
 
 .result-actions { display: flex; gap: 9px; margin-top: 18px; }
 .ghost-btn {

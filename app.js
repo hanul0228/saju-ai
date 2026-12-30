@@ -684,7 +684,7 @@
       '<div class="section">' +
       '<div class="card locked">' +
       '<p class="locked-lead">‘<em>' + kw.kw + '</em>’가 풀리는 달은?</p>' +
-      '<p class="locked-sub">무료 맛보기에서는 키워드까지만. 아래 목차 4개는 9,900원부터 크몽 리포트에서 열립니다.</p>' +
+      '<p class="locked-sub">무료 맛보기에서는 키워드까지만. 아래 목차 4개는 5,000원부터 크몽 리포트에서 열립니다.</p>' +
       '<div class="locked-list">' + locked + "</div>" +
       '<a class="locked-cta" id="lockedCta" href="' + ctaHref() + '" target="_blank" rel="noopener"><span class="lf-badge">鎖</span><div>잠긴 목차 4개 열기<br><b>' + name + '의 12개월</b>이 여기에 있습니다</div><span class="lk-arrow">→</span></a>' +
       "</div></div>"
@@ -700,8 +700,7 @@
       (input.hour === 23 ? "<br>밤 11시 이후 출생이라 일주를 다음 날로 세웠습니다(야자시 기준)." : "") +
       "</div>" +
       '<div class="result-actions"><button class="ghost-btn" id="againBtn">다시 보기</button>' +
-      '<button class="ghost-btn" id="shareBtn">결과 복사</button></div>' +
-      '<p class="draft-note">초안 버전입니다 · 크몽 상품 등록 후 결제 링크가 실제 상품으로 연결됩니다.</p>'
+      '<button class="ghost-btn" id="shareBtn">결과 복사</button></div>'
     );
 
     $("#resultBody").innerHTML = parts.join("");
